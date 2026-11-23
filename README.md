@@ -25,6 +25,8 @@ The diagnostic is called η in the paper and R in the code and results files
 | Sections 6.1 and 6.2, Table 5 (η in closed form, tail weight) | `experiment_b_overall.py` | `experiment_B_results.json` |
 | Section 6.3, Table 6 (S&P 500 stocks) | `experiment_b6.py` | `B6_mine.json`, `B6_mine_by_asset.csv` |
 | Section 7, Table 7 (quantile regression) | `experiment_c.py` | `experiment_C_results.json` |
+| Section 8.1, Table 8 (the same programs on data drawn from the AL) | `make_al_data.py`, then the five programs above run inside `al_check` | the same file names, inside `al_check`, and `al_check/al_data.json` |
+| Section 8.2, Figure 1 (residuals of the quantile regression) | `residual_hist.py` | `residual_results.json`, `residual_hist.pdf` |
 
 The numbers in the abstract, Sections 1–3 and the conclusion come also from the same
 files.
@@ -40,6 +42,9 @@ files.
 | `experiment_b_overall.py` | R in closed form, heavy tails vs the Normal, and the Chen–Gerlach–Lu comparison. Writes `experiment_B_results.json` |
 | `experiment_b6.py` | R across the S&P 500 (SPY plus 491 current stocks, my own download). Writes `B6_mine.json` and `B6_mine_by_asset.csv` |
 | `experiment_c.py` | the only real quantile regression (lagged \|r\| and 20-day volatility). Writes `experiment_C_results.json` |
+| `make_al_data.py` | Prof. Zheng's check: makes data from the AL (one series like SPY, and one per stock for B6) so every program can be run on data where the AL is the true model. Writes into `al_check` |
+| `al_check/` | the AL data and the results of every program run on it, under the same file names as the SPY ones |
+| `residual_hist.py` | fits the quantile regression, takes the residuals and compares them with the fitted AL (histogram), for SPY and for the AL data. Writes `residual_results.json` and `residual_hist.pdf` |
 | `spy_returns_2015_2025.csv` | SPY daily simple returns, 18 Aug 2015 to 13 Aug 2025, n = 2512 |
 | `B6_mine_panel.csv`, `sp500_tickers_20260927.txt` | the B6 prices I downloaded and the ticker list I used |
 
@@ -55,6 +60,16 @@ python3 experiment_a.py          # about 4.5 min
 python3 experiment_b_overall.py  # a few seconds
 python3 experiment_b6.py         # a few seconds
 python3 experiment_c.py          # about 30 s
+
+python3 make_al_data.py          # a few seconds
+cd al_check
+python3 ../Spy_run.py al_returns.csv
+python3 ../experiment_a.py al_returns.csv          # about 3 min
+python3 ../experiment_b_overall.py al_returns.csv
+python3 ../experiment_b6.py --panel al_panel.csv
+python3 ../experiment_c.py al_returns.csv
+cd ..
+python3 residual_hist.py         # needs al_check/al_returns.csv, about 10 s
 ```
 
 The experiment scripts print `[PASS]` / `[FAIL]` lines and exit non-zero if a
@@ -77,3 +92,9 @@ network connection, and Yahoo revises prices so the last digits can move.
   last reported digit. Use the versions in `requirements.txt` to get the paper's
   numbers exactly.
 - The sampler's numerical floors do get hit (465 and 223 times on the SPY run in my case).
+- On the AL data some checks print FAIL, and they should: A2 (the other designs), A4, B7,
+  C2 and the last three C5 checks look for the discrepancy, and on AL data it isn't there.
+  The second C5 check compares the posterior-mean overshoots, which follow the check loss
+  only roughly, so when the covariates do nothing (the AL data) it can go either way
+  (0.001519 against 0.001520). The first C5 check uses the actual quantile regression fit
+  (the minimiser of the check loss), so it holds on any data.

@@ -262,7 +262,8 @@ def main():
 
     # the numbers in the paper are read from this file
     RESULTS.update({
-        "env": env, "provenance": {"source": CSV_CACHE, "n": int(n)},
+        "env": env, "provenance": {"source": sys.argv[1] if len(sys.argv) > 1 else CSV_CACHE,
+                       "n": int(n)},
         "config": {"tau": TAU, "n_iter": N_ITER, "burn_in": BURN_IN,
                    "n_chains": N_CHAINS, "base_seed": BASE_SEED,
                    "B_p0": B_P0, "n0": N0, "s0": S0},

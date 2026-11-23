@@ -1,0 +1,6 @@
+n=2512, tau=0.05, chains=4, iter=15000, burn=5000
+priors: sigma~IG(2,0.012), omega~N(0,1)
+R-hat theta=1.00164 sigma=0.99999  ESS theta=4716 sigma=19483
+
+Historical            VaR=-0.0174  ES=-0.0188
+Bayesian              VaR=-0.0174 [-0.0176,-0.0171]  ES=-0.0189 [-0.0192,-0.0187]

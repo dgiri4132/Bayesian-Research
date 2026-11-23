@@ -1,0 +1,161 @@
+{
+ "C0": {
+  "n": 2492,
+  "window": 20,
+  "first": "2015-09-16",
+  "last": "2025-08-13"
+ },
+ "C1": {
+  "coefficients": [
+   {
+    "name": "b0 (intercept)",
+    "mean": -0.01737497885653948,
+    "lo": -0.017643943872037444,
+    "hi": -0.01709751970353173,
+    "rhat": 1.00092777651429,
+    "ess": 4724.16362460928
+   },
+   {
+    "name": "b1 |r_(t-1)|",
+    "mean": -1.1924961497753101e-05,
+    "lo": -0.00026134311256810835,
+    "hi": 0.00019344706324485886,
+    "rhat": 1.00049948421659,
+    "ess": 6893.995479728546
+   },
+   {
+    "name": "b2 vol20",
+    "mean": 2.599796998408037e-05,
+    "lo": -0.0002502120755213158,
+    "hi": 0.0003307328104587883,
+    "rhat": 1.0006042255667036,
+    "ess": 4876.987093953545
+   }
+  ],
+  "sigma_mean": 0.0014439840788221232,
+  "sigma_lo": 0.0013887265484504926,
+  "sigma_hi": 0.0015014114563240007,
+  "rhat_sigma": 1.0000981672759177,
+  "hit_rate": 0.05096308186195827,
+  "var_min": -0.017430991543772152,
+  "var_max": -0.01728775339907223,
+  "n_iter": 15000,
+  "burn_in": 5000
+ },
+ "C2": {
+  "al_overshoot": 0.0015199832408653929,
+  "al_ci": [
+   0.0014618174194215713,
+   0.0015804331119200006
+  ],
+  "breaches": 127,
+  "rows": [
+   {
+    "n_buckets": 4,
+    "bucket": 1,
+    "breaches": 36,
+    "mean_var": -0.017401355943363568,
+    "realised": 0.0017580185091393811,
+    "ci": [
+     0.0012657161958783837,
+     0.00228453276927358
+    ],
+    "ratio": 1.156603876854895,
+    "excludes_AL": false
+   },
+   {
+    "n_buckets": 4,
+    "bucket": 2,
+    "breaches": 27,
+    "mean_var": -0.017384855791165676,
+    "realised": 0.001212055665064616,
+    "ci": [
+     0.0007552956945081194,
+     0.0018018824764625381
+    ],
+    "ratio": 0.7974138348884293,
+    "excludes_AL": false
+   },
+   {
+    "n_buckets": 4,
+    "bucket": 3,
+    "breaches": 32,
+    "mean_var": -0.01737151736852805,
+    "realised": 0.0014676715898225491,
+    "ci": [
+     0.0009738627308922104,
+     0.002093899603433129
+    ],
+    "ratio": 0.965584060641971,
+    "excludes_AL": false
+   },
+   {
+    "n_buckets": 4,
+    "bucket": 4,
+    "breaches": 32,
+    "mean_var": -0.017342186323100545,
+    "realised": 0.001088426778384125,
+    "ci": [
+     0.0007177407272360585,
+     0.0014957281774453893
+    ],
+    "ratio": 0.7160781442329824,
+    "excludes_AL": false
+   }
+  ],
+  "worst_ratio": 0.7160781442329824
+ },
+ "C4": {
+  "intercept_only_sigma": 0.0014434536157907022,
+  "intercept_only_omega": -0.01738114470446464,
+  "intercept_only_overshoot": 0.001519424858727055,
+  "regression_sigma": 0.0014439840788221232,
+  "regression_overshoot": 0.0015199832408653929,
+  "var_min": -0.017430991543772152,
+  "var_max": -0.01728775339907223
+ },
+ "C5": {
+  "check_loss": {
+   "intercept_only": 0.0014387719780128868,
+   "conditional": 0.0014387127617388148,
+   "reduction_pct": 0.004115751138944468
+  },
+  "asserted_overshoot": {
+   "intercept_only": 0.001519424858727055,
+   "conditional": 0.0015199832408653929,
+   "contraction_pct": -0.036749572387906326
+  },
+  "realised_overshoot": {
+   "intercept_only": 0.0013823312878627203,
+   "conditional": 0.0014000733627431178
+  },
+  "ratio": {
+   "intercept_only": 0.9097727208575559,
+   "conditional": 0.9211110524784437
+  },
+  "breaches": {
+   "intercept_only": 128,
+   "conditional": 127
+  }
+ },
+ "_meta": {
+  "env": {
+   "python": "3.11.15",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+   "machine": "x86_64"
+  },
+  "tau": 0.05,
+  "window": 20,
+  "seed": 1000,
+  "failures": [
+   "C2  the realised overshoot exceeds the AL's credible interval in every volatility quartile: ",
+   "C2  the AL understates the overshoot by at least 3x everywhere: smallest ratio 0.72x",
+   "C5  and the asserted shortfall contracts with it: 0.001519 -> 0.001520, -0.04% thinner",
+   "C5  the conditional model is CLOSER, not further (ratio): 0.910x -> 0.921x",
+   "C5  conditioning does not make the shortfall right (still >3x): 0.92x"
+  ],
+  "elapsed_s": 14.488852739334106
+ }
+}

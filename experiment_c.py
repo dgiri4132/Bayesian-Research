@@ -45,6 +45,8 @@ import sys
 import time
 
 import numpy as np
+from scipy import sparse
+from scipy.optimize import linprog
 
 import kkgibs as K
 
@@ -82,6 +84,18 @@ def boot_mean_ci(x, rng, n_boot=N_BOOT):
         return float("nan"), float("nan")
     bs = np.array([rng.choice(x, x.size, replace=True).mean() for _ in range(n_boot)])
     return tuple(float(v) for v in np.percentile(bs, [2.5, 97.5]))
+
+
+def qr_fit(X, y, tau):
+    # /the quantile regression fit, i.e. the minimiser of the check loss: min sum of
+    # tau*u + (1-tau)*v with X b + u - v = y, u, v >= 0/
+    n, p = X.shape
+    c = np.concatenate([np.zeros(p), tau * np.ones(n), (1 - tau) * np.ones(n)])
+    A = sparse.hstack([sparse.csr_matrix(X), sparse.eye(n), -sparse.eye(n)])
+    bounds = [(None, None)] * p + [(0, None)] * (2 * n)
+    res = linprog(c, A_eq=A, b_eq=y, bounds=bounds, method="highs")
+    assert res.status == 0, res.message
+    return res.x[:p]
 
 
 #C0  the design matrix 
@@ -251,7 +265,7 @@ def C4(y, var_t, sa, om):
 
 # C5  the two models compared and every direction checked 
 
-def C5(y, var_t, sa, io_om, io_sa, io_al, ex):
+def C5(y, X, var_t, sa, io_om, io_sa, io_al, ex):
     rule("C5  intercept-only vs conditional, every direction checked")
 
     al = float(sa.mean() / (1 - TAU))
@@ -263,8 +277,8 @@ def C5(y, var_t, sa, io_om, io_sa, io_al, ex):
     over_i = float(np.mean(io_om - y[br_i]))
 
     # sigma-hat is the minimised check loss, so evaluate each at its own fit
-    cl_i = float(np.mean(K.rho_tau(y - io_om, TAU)))
-    cl_c = float(np.mean(K.rho_tau(y - var_t, TAU)))
+    cl_i = float(np.mean(K.rho_tau(y - X[:, :1] @ qr_fit(X[:, :1], y, TAU), TAU)))
+    cl_c = float(np.mean(K.rho_tau(y - X @ qr_fit(X, y, TAU), TAU)))
 
     rows = [("minimised check loss (= sigma-hat)", cl_i, cl_c),
             ("posterior mean sigma",               io_sa, float(sa.mean())),
@@ -330,7 +344,7 @@ def main() -> int:
     om, sa, var_t = fit
     C2(y, var_t, om, sa, vol)
     io_om, io_sa, io_al, ex_io = C4(y, var_t, sa, om)
-    C5(y, var_t, sa, io_om, io_sa, io_al, ex_io)
+    C5(y, X, var_t, sa, io_om, io_sa, io_al, ex_io)
 
     written = []
 

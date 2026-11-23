@@ -2,11 +2,14 @@
 #   Spy_run, A, B, B6 (from the saved panel), C: python 3.11.15, numpy 2.4.4,
 #   scipy 1.17.1, pandas 3.0.2
 #   the B6 price download itself (my download): python 3.14.6, numpy 2.5.3, scipy 1.18.1, pandas 3.0.6, yfinance 1.7.0
+#   /make_al_data.py, residual_hist.py and the al_check results: python 3.11.15, numpy 2.4.4,
+#   scipy 1.17.1, pandas 3.1.0, matplotlib 3.11.2/
 # numpy has to be 2.4.4: with numpy 2.5 the draws in experiment_c.py change and its
 # numbers move in the last reported digit
 numpy==2.4.4
 scipy==1.17.1
 pandas>=3.0
 yfinance>=1.7.0   # only needed to download again (experiment_b6.py, or Spy_run.py without the csv)
+matplotlib>=3.11   # only for the figure in residual_hist.py
 #If you have all of these you're good to go although I believe some combination of lower version might
 #work but don't know if they will get you the same answer.

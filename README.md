@@ -24,6 +24,7 @@ The diagnostic is called η in the paper and R in the code and results files
 | Section 5, Tables 2, 3 and 4 (coverage, sample size, priors) | `experiment_a.py` | `experiment_A_results.json` |
 | Sections 6.1 and 6.2, Table 5 (η in closed form, tail weight) | `experiment_b_overall.py` | `experiment_B_results.json` |
 | Section 6.3, Table 6 (S&P 500 stocks) | `experiment_b6.py` | `B6_mine.json`, `B6_mine_by_asset.csv` |
+| Section 6.3 (v2), the full fit on the two stocks with the highest and lowest η | `make_stock_data.py`, then `Spy_run.py` run inside `stock_check/IDXX` and `stock_check/PCG` | `spy_results.json` and `spy_results.txt`, inside each of those two folders |
 | Section 7, Table 7 (quantile regression) | `experiment_c.py` | `experiment_C_results.json` |
 | Section 8.1, Table 8 (the same programs on data drawn from the AL) | `make_al_data.py`, then the five programs above run inside `al_check` | the same file names, inside `al_check`, and `al_check/al_data.json` |
 | Section 8.2, Figure 1 (residuals of the quantile regression) | `residual_hist.py` | `residual_results.json`, `residual_hist.pdf` |
@@ -44,6 +45,8 @@ files.
 | `experiment_c.py` | the only real quantile regression (lagged \|r\| and 20-day volatility). Writes `experiment_C_results.json` |
 | `make_al_data.py` | Prof. Zheng's check: makes data from the AL (one series like SPY, and one per stock for B6) so every program can be run on data where the AL is the true model. Writes into `al_check` |
 | `al_check/` | the AL data and the results of every program run on it, under the same file names as the SPY ones |
+| `make_stock_data.py` | makes the return files for the SPY fit on two more stocks: of the stocks with all 2512 days, the ones with the highest and the lowest R at τ = 0.05 (IDXX and PCG), from `B6_mine_panel.csv`. Writes into `stock_check` |
+| `stock_check/` | the two stocks' returns and the results of `Spy_run.py` on each, under the same file names as the SPY ones |
 | `residual_hist.py` | fits the quantile regression, takes the residuals and compares them with the fitted AL (histogram), for SPY and for the AL data. Writes `residual_results.json` and `residual_hist.pdf` |
 | `spy_returns_2015_2025.csv` | SPY daily simple returns, 18 Aug 2015 to 13 Aug 2025, n = 2512 |
 | `B6_mine_panel.csv`, `sp500_tickers_20260927.txt` | the B6 prices I downloaded and the ticker list I used |
@@ -70,6 +73,13 @@ python3 ../experiment_b6.py --panel al_panel.csv
 python3 ../experiment_c.py al_returns.csv
 cd ..
 python3 residual_hist.py         # needs al_check/al_returns.csv, about 10 s
+
+python3 make_stock_data.py       # a few seconds
+cd stock_check/IDXX
+python3 ../../Spy_run.py IDXX_returns.csv
+cd ../PCG
+python3 ../../Spy_run.py PCG_returns.csv
+cd ../..
 ```
 
 The experiment scripts print `[PASS]` / `[FAIL]` lines and exit non-zero if a

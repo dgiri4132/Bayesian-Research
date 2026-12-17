@@ -24,9 +24,9 @@ The diagnostic is called η in the paper and R in the code and results files
 | Section 5, Tables 2, 3 and 4 (coverage, sample size, priors) | `experiment_a.py` | `experiment_A_results.json` |
 | Sections 6.1 and 6.2, Table 5 (η in closed form, tail weight) | `experiment_b_overall.py` | `experiment_B_results.json` |
 | Section 6.3, Table 6 (S&P 500 stocks) | `experiment_b6.py` | `B6_mine.json`, `B6_mine_by_asset.csv` |
-| Section 6.3 (v2), the full fit on the two stocks with the highest and lowest η | `make_stock_data.py`, then `Spy_run.py` run inside `stock_check/IDXX` and `stock_check/PCG` | `spy_results.json` and `spy_results.txt`, inside each of those two folders |
-| Section 7, Table 7 (quantile regression) | `experiment_c.py` | `experiment_C_results.json` |
-| Section 8.1, Table 8 (the same programs on data drawn from the AL) | `make_al_data.py`, then the five programs above run inside `al_check` | the same file names, inside `al_check`, and `al_check/al_data.json` |
+| Section 6.3, Table 7 (the full fit on the two stocks with the highest and lowest η) | `make_stock_data.py`, then `Spy_run.py` run inside `stock_check/IDXX` and `stock_check/PCG` | `spy_results.json` and `spy_results.txt`, inside each of those two folders |
+| Section 7, Table 8 (quantile regression) | `experiment_c.py` | `experiment_C_results.json` |
+| Section 8.1, Table 9 (the same programs on data drawn from the AL) | `make_al_data.py`, then the five programs above run inside `al_check` | the same file names, inside `al_check`, and `al_check/al_data.json` |
 | Section 8.2, Figure 1 (residuals of the quantile regression) | `residual_hist.py` | `residual_results.json`, `residual_hist.pdf` |
 
 The numbers in the abstract, Sections 1–3 and the conclusion come also from the same

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """/Makes the return files for the full SPY fit (Spy_run.py) on two more stocks, so
-the SPY result can be checked on other series. The paper's simulations and n crooss-section
-already show the ES muss isn't specific to SPY, but the full Bayesian fit had only been run
-on real SPY data. These files run the same fit on the two real stocks where , and they show 
-that ES still mises on both and that the size of the miss follows n. Among the stocks in
+the SPY result can be checked on other series. The paper's simulations and R cross-section
+already show the ES miss isn't specific to SPY, but the full Bayesian fit had only been run
+on real SPY data. These files run the same fit on the two real stocks, and they show
+that ES still misses on both and that the size of the miss follows R. Among the stocks in
 B6_mine_by_asset.csv with all 2512 days, it takes the one with the highest R at
 tau = 0.05 (where the AL does best) and the one with the lowest (where it does worst).
 
